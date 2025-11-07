@@ -1,0 +1,162 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.login-card {
+  max-width: 480px;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  color: white;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 70, 85, 0.15);
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.logo-icon {
+  font-size: 72px;
+  width: 72px;
+  height: 72px;
+  color: #ff4655;
+  filter: drop-shadow(0 0 20px rgba(255, 70, 85, 0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+mat-card-title {
+  text-align: center;
+  color: #ff4655 !important;
+  font-size: 36px !important;
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 30px rgba(255, 70, 85, 0.3);
+}
+
+mat-card-subtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 16px !important;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 0;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #f44336;
+  padding: 20px 0;
+}
+
+.login-info {
+  padding: 20px 0;
+}
+
+.login-info p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.login-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.login-info li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.login-info li mat-icon {
+  color: #4caf50;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.login-btn {
+  width: 100%;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ff4655 0%, #ff1744 100%) !important;
+  color: white !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(255, 70, 85, 0.4) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.login-btn:hover:not([disabled]) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 70, 85, 0.6) !important;
+}
+
+.login-btn:active:not([disabled]) {
+  transform: translateY(0);
+}
+
+.login-btn mat-icon {
+  margin-right: 8px;
+}
+
+.debug-info {
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.debug-info p {
+  margin: 5px 0;
+}
+
+::ng-deep .login-card .mat-mdc-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

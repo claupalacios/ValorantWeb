@@ -1,0 +1,42 @@
+<div class="analytics-container">
+  <h1>📊 Analíticas de Uso</h1>
+  <p class="subtitle">Número de veces que los usuarios visitaron cada pantalla</p>
+
+  <div *ngIf="loading" class="loading">Cargando analíticas...</div>
+
+  <div class="analytics-grid" *ngIf="!loading">
+    <mat-card *ngFor="let item of analytics" class="analytics-card">
+      <mat-card-content>
+        <div class="screen-name">{{ item.description }}</div>
+        <div class="visit-info">
+          <span class="visit-text">Visitada</span>
+          <span class="visit-count">{{ item.visits }}</span>
+          <span class="visit-text">{{ item.visits === 1 ? 'vez' : 'veces' }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="agent-analytics-section" *ngIf="!loading && agentStats.length > 0">
+    <h2>📊 Estadísticas de Agentes</h2>
+    <p class="subtitle">Interacciones con cada agente</p>
+
+    <div class="agent-stats-grid">
+      <mat-card *ngFor="let stat of agentStats" class="agent-stat-card">
+        <mat-card-content>
+          <div class="agent-name">{{ stat.agentName }}</div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-label">👆 Hovers</span>
+              <span class="stat-number">{{ stat.hovers }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">🖱️ Clicks</span>
+              <span class="stat-number">{{ stat.clicks }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

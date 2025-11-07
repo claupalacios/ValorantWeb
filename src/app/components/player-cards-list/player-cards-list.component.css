@@ -1,0 +1,7 @@
+.content { padding: 20px; }
+h2 { color: #ff4655; text-align: center; margin-bottom: 30px; }
+.loading { display: flex; justify-content: center; padding: 50px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.item-card { background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; color: white; }
+.item-card img { height: 200px; object-fit: cover; }
+.item-card h3 { margin: 10px 0; color: #ff4655; font-size: 14px; text-align: center; }

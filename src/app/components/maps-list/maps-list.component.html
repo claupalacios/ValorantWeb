@@ -1,0 +1,13 @@
+<div class="content">
+  <h2>Maps</h2>
+  <div *ngIf="loading" class="loading"><mat-spinner></mat-spinner></div>
+  <div class="grid" *ngIf="!loading">
+    <mat-card *ngFor="let map of maps" class="item-card">
+      <img mat-card-image [src]="map.splash" [alt]="map.displayName">
+      <mat-card-content>
+        <h3>{{ map.displayName }}</h3>
+        <p>{{ map.coordinates }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

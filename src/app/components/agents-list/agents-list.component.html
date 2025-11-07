@@ -1,0 +1,50 @@
+<div class="container" [class.light-theme]="!isDark()">
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="agents-grid" *ngIf="!loading && !error">
+    <mat-card *ngFor="let agent of agents" 
+              class="agent-card"
+              (mouseenter)="trackHover(agent)"
+              (click)="trackClick(agent)">
+      <mat-card-header>
+        <div class="agent-header">
+          <img [src]="agent.displayIcon" [alt]="agent.displayName" class="agent-icon">
+          <div>
+            <mat-card-title>{{ agent.displayName }}</mat-card-title>
+            <mat-card-subtitle *ngIf="agent.role">
+              <img [src]="agent.role.displayIcon" [alt]="agent.role.displayName" class="role-icon">
+              {{ agent.role.displayName }}
+            </mat-card-subtitle>
+          </div>
+        </div>
+      </mat-card-header>
+      
+      <img mat-card-image [src]="agent.fullPortrait" [alt]="agent.displayName" class="agent-portrait">
+      
+      <mat-card-content>
+        <p class="description">{{ agent.description }}</p>
+        
+        <div class="abilities">
+          <h3>{{ translationService.translate('abilities') }}</h3>
+          <div class="abilities-list">
+            <div *ngFor="let ability of agent.abilities" 
+                 class="ability" 
+                 [matTooltip]="ability.description"
+                 matTooltipPosition="above">
+              <img [src]="ability.displayIcon" [alt]="ability.displayName" class="ability-icon">
+              <span>{{ ability.displayName }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

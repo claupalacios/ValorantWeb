@@ -1,0 +1,12 @@
+<div class="content">
+  <h2>Player Cards</h2>
+  <div *ngIf="loading" class="loading"><mat-spinner></mat-spinner></div>
+  <div class="grid" *ngIf="!loading">
+    <mat-card *ngFor="let card of playerCards" class="item-card">
+      <img mat-card-image [src]="card.largeArt || card.wideArt" [alt]="card.displayName">
+      <mat-card-content>
+        <h3>{{ card.displayName }}</h3>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

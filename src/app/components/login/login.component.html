@@ -1,0 +1,46 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <div class="logo">
+        <mat-icon class="logo-icon">sports_esports</mat-icon>
+      </div>
+      <mat-card-title>Valorant Database</mat-card-title>
+      <mat-card-subtitle>Sign in to access the database</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="loading" class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Redirecting to login...</p>
+      </div>
+
+      <div *ngIf="error" class="error">
+        <mat-icon>error</mat-icon>
+        <p>{{ error }}</p>
+      </div>
+
+      <div *ngIf="!loading && !error" class="login-info">
+        <p>Access agents, weapons, maps, and gun buddies from Valorant</p>
+        <ul>
+          <li><mat-icon>check_circle</mat-icon> Browse all Valorant agents</li>
+          <li><mat-icon>check_circle</mat-icon> Explore weapon stats</li>
+          <li><mat-icon>check_circle</mat-icon> View all maps</li>
+          <li><mat-icon>check_circle</mat-icon> Discover gun buddies</li>
+        </ul>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="login()" [disabled]="loading" class="login-btn">
+        <mat-icon>login</mat-icon>
+        Sign In with Auth0
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <div class="debug-info">
+    <p><strong>Auth0 Status:</strong></p>
+    <p>{{ (auth?.isLoading$ | async) ? 'Loading...' : (auth?.isAuthenticated$ | async) ? 'Authenticated ✓' : 'Not authenticated' }}</p>
+    <p><strong>Redirect URI:</strong> {{ window.location.origin }}</p>
+  </div>
+</div>

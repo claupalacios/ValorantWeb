@@ -1,0 +1,14 @@
+<div class="content">
+  <h2>Weapons</h2>
+  <div *ngIf="loading" class="loading"><mat-spinner></mat-spinner></div>
+  <div class="grid" *ngIf="!loading">
+    <mat-card *ngFor="let weapon of weapons" class="item-card">
+      <img mat-card-image [src]="weapon.displayIcon" [alt]="weapon.displayName">
+      <mat-card-content>
+        <h3>{{ weapon.displayName }}</h3>
+        <p>{{ weapon.category }}</p>
+        <p *ngIf="weapon.shopData"><strong>Cost:</strong> {{ weapon.shopData.cost }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

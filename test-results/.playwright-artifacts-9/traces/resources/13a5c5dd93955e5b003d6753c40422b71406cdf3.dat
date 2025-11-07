@@ -1,0 +1,13 @@
+import {
+  MatDivider,
+  MatDividerModule
+} from "/@fs/C:/Users/palac/OneDrive/Documentos/repos/ValorantWeb/.angular/cache/18.2.21/valorant-web/vite/deps/chunk-J67ROJ3D.js?v=43b51395";
+import "/@fs/C:/Users/palac/OneDrive/Documentos/repos/ValorantWeb/.angular/cache/18.2.21/valorant-web/vite/deps/chunk-IIUDUQQL.js?v=43b51395";
+import "/@fs/C:/Users/palac/OneDrive/Documentos/repos/ValorantWeb/.angular/cache/18.2.21/valorant-web/vite/deps/chunk-L4L632M7.js?v=43b51395";
+import "/@fs/C:/Users/palac/OneDrive/Documentos/repos/ValorantWeb/.angular/cache/18.2.21/valorant-web/vite/deps/chunk-7XA6G6KX.js?v=43b51395";
+import "/@fs/C:/Users/palac/OneDrive/Documentos/repos/ValorantWeb/.angular/cache/18.2.21/valorant-web/vite/deps/chunk-S35MAB2V.js?v=43b51395";
+export {
+  MatDivider,
+  MatDividerModule
+};
+//# sourceMappingURL=@angular_material_divider.js.map

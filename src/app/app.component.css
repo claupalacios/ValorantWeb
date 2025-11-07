@@ -1,0 +1,24 @@
+.sidenav-container { height: 100vh; }
+.sidenav { width: 260px; background: rgba(5, 5, 5, 0.98); backdrop-filter: blur(20px); border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.sidenav ::ng-deep .mat-mdc-list-item { color: white !important; }
+.sidenav ::ng-deep .mat-mdc-list-item-title { color: white !important; }
+.sidenav ::ng-deep .mat-icon { color: white !important; }
+.light-sidenav { background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(20px); border-right: 1px solid rgba(0, 0, 0, 0.1); }
+.light-sidenav ::ng-deep .mat-mdc-list-item { color: #333 !important; }
+.light-sidenav ::ng-deep .mat-mdc-list-item-title { color: #333 !important; }
+.light-sidenav ::ng-deep .mat-icon { color: #333 !important; }
+.toolbar { position: sticky; top: 0; z-index: 1000; background: rgba(5, 5, 5, 0.98); backdrop-filter: blur(20px); color: white; border-bottom: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+.light-toolbar { background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(20px); color: #333 !important; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+.toolbar-title { font-size: 20px; font-weight: bold; margin-left: 16px; }
+.spacer { flex: 1 1 auto; }
+.settings-btn { margin-left: 16px; }
+::ng-deep .mat-mdc-menu-panel { background: rgba(5, 5, 5, 0.98) !important; backdrop-filter: blur(20px) !important; color: white !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 12px !important; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important; }
+::ng-deep .mat-mdc-menu-item { color: white !important; }
+::ng-deep .mat-mdc-menu-item { border-radius: 8px !important; margin: 4px 8px !important; transition: all 0.2s ease !important; }
+::ng-deep .mat-mdc-menu-item:hover { background: rgba(255, 70, 85, 0.2) !important; transform: translateX(4px); }
+::ng-deep .mat-divider { border-top-color: rgba(255, 255, 255, 0.2) !important; }
+.menu-section { padding: 8px 0; }
+.menu-label { padding: 8px 16px; font-size: 12px; color: rgba(255, 255, 255, 0.6); font-weight: bold; text-transform: uppercase; }
+.content { min-height: calc(100vh - 64px); background: transparent; }
+.light-content { background: transparent !important; }
+.active { background: rgba(255, 70, 85, 0.2); border-left: 3px solid #ff4655; }

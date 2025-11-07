@@ -1,0 +1,58 @@
+<div class="dashboard-container">
+  <div class="header-section">
+    <h1>RabbitMQ - Monitoreo de Colas de Mensajería</h1>
+    <p class="description">
+      Este dashboard muestra el estado en tiempo real de las colas de mensajes de RabbitMQ.
+      Las métricas se actualizan automáticamente cada 5 segundos para reflejar la actividad del sistema.
+    </p>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Cargando estadísticas de RabbitMQ...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+    <p class="error-hint">Asegúrate de que RabbitMQ esté corriendo y que la API esté disponible.</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!loading && !error">
+    <mat-card *ngFor="let stat of stats" class="stat-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar color="primary">inbox</mat-icon>
+        <mat-card-title>{{ stat.queueName }}</mat-card-title>
+        <mat-card-subtitle>Cola de eventos de análisis</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="metrics-list">
+          <div class="metric-item">
+            <div class="metric-label">Mensajes listos para procesar</div>
+            <div class="metric-value">{{ stat.messagesReady }}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Mensajes sin confirmar</div>
+            <div class="metric-value">{{ stat.messagesUnacknowledged }}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Total de mensajes en cola</div>
+            <div class="metric-value">{{ stat.totalMessages }}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Consumidores activos</div>
+            <div class="metric-value">{{ stat.consumers }}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Velocidad de publicación</div>
+            <div class="metric-value">{{ stat.publishRate }} msg/s</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Velocidad de entrega</div>
+            <div class="metric-value">{{ stat.deliverRate }} msg/s</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
